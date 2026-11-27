@@ -166,6 +166,8 @@ static int g_paused;          // Space
 static int g_seek;            // Left/Right: seconds to jump, applied next frame
 static int g_restart;         // Home
 static const int kScales[] = { 100, 75, 50 };
+static const char kHelp[] =
+    "F1 stats  F2 vsync  F3 scale  F11 fullscreen  Space pause  Left/Right seek  Home restart  Esc quit";
 
 static WINDOWPLACEMENT g_windowed = { sizeof(WINDOWPLACEMENT) };
 
@@ -384,8 +386,7 @@ void entry(void)
         statFrames++;
         if (statTicks * 2 >= freq.QuadPart) {
             int ms10 = (int)(statTicks * 10000 / (freq.QuadPart * statFrames));
-            wsprintfA(text, "%d fps  %d.%d ms  %dx%d (%d%%)  t=%d s%s%s   "
-                            "F1 stats  F2 vsync  F3 scale  F11 fullscreen  Space pause  Left/Right seek  Home restart",
+            wsprintfA(text, "%d fps  %d.%d ms  %dx%d (%d%%)  t=%d s%s%s",
                       (int)(statFrames * freq.QuadPart / statTicks), ms10 / 10, ms10 % 10,
                       sw, sh, kScales[g_scaleIndex], (int)tour,
                       g_vsync ? "" : "  vsync off", g_paused ? "  paused" : "");
@@ -429,8 +430,11 @@ void entry(void)
         if (g_overlay) {
             glUseProgram(0);
             glColor3f(1.0f, 1.0f, 1.0f);
-            glRasterPos2f(-0.985f, 0.94f);
+            // Two lines, placed in pixels from the top-left corner.
+            glRasterPos2f(-1.0f + 16.0f / (float)w, 1.0f - 40.0f / (float)h);
             glCallLists(lstrlenA(text), GL_UNSIGNED_BYTE, text);
+            glRasterPos2f(-1.0f + 16.0f / (float)w, 1.0f - 76.0f / (float)h);
+            glCallLists(lstrlenA(kHelp), GL_UNSIGNED_BYTE, kHelp);
         }
 
         SwapBuffers(dc);

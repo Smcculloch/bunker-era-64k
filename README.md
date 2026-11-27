@@ -34,7 +34,11 @@ versions always render the same picture.
 
 ## Run the native intro
 
-Requirements: Windows 10 or 11 (x64), Visual Studio with the C++ desktop
+A prebuilt `bunker.exe` is attached to the
+[latest release](https://github.com/Smcculloch/bunker-era-64k/releases/latest).
+It is unsigned, so Windows SmartScreen may ask for confirmation.
+
+To build it yourself, the requirements are: Windows 10 or 11 (x64), Visual Studio with the C++ desktop
 workload, a Windows SDK, and PowerShell 7 (`pwsh`).
 
 ```
@@ -95,3 +99,8 @@ and its central axis building, and the cities sitting in Jupiter's shadow.
 Invented: hull designs, sizes, interior layouts, the central suns in Asia I
 and North America I, and the wheel city. The bright ring around eclipsed
 Jupiter is exaggerated for looks.
+
+## License
+
+MIT, see `LICENSE`. This is a fan work and is not affiliated with the author
+or publishers of the books.
